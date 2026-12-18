@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test OSP Bloque II</title>
+<meta name="claude:search" content="Página de práctica tipo test, al estilo de los test del carnet de conducir, para el Bloque II de Organización de Sistemas Productivos: Recursos Humanos, Calidad y Sostenibilidad. Se hacen exámenes simulados con penalización por error, se practica en modo estudio con explicación inmediata, se repasan los fallos y se juega al bingo de definiciones. Diseño blanco y negro con rojo de señal, botones grandes y estadísticas de progreso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#5d5d5d,#a5a5a5);--line:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f3f3f3,#1a1a1a);--red:#e4002b;--ok:light-dark(#0a7a3d,#3fcf7f);--okbg:light-dark(#e6f5ec,#0f2a1b);--kobg:light-dark(#fde8ec,#33121a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+h1,h2{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-top:10px solid var(--ink)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
+header h1{font-size:clamp(32px,6vw,52px)}
+header h1 b{color:var(--red)}
+header p{margin:6px 0 0;color:var(--mute);max-width:56ch}
+.big{display:flex;gap:22px}
+.big div{border-left:3px solid var(--ink);padding-left:10px}
+.big strong{display:block;font-size:clamp(28px,5vw,44px);font-stretch:112%;font-weight:800;line-height:1}
+.big span{font-size:13px;color:var(--mute)}
+</style>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>Test OSP <b>Bloque II</b></h1>
+   <p>RRHH, Calidad y Sostenibilidad. Preguntas de los bancos, los test de Moodle, el test de 2025, los ejemplos del profesorado y el bingo de definiciones.</p>
+  </div>
+  <div class="big" id="kpis">
+   <div><strong id="k-total">–</strong><span>preguntas</span></div>
+   <div><strong id="k-pct">–</strong><span>acierto global</span></div>
+   <div><strong id="k-fail">–</strong><span>fallos por repasar</span></div>
+  </div>
+ </div>
+</header>
+
+<style>
+#home .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px}
+@media(max-width:760px){#home .wrap{grid-template-columns:minmax(0,1fr)}}
+.modes{display:grid;gap:10px}
+.mode{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-items:center;text-align:left;background:var(--soft);border:2px solid transparent;border-radius:6px;padding:14px 16px;min-height:76px}
+.mode:hover{border-color:var(--ink)}
+.mode i{grid-row:span 2;font-style:normal;font-weight:800;font-stretch:125%;font-size:30px;line-height:1;color:var(--red);text-align:center}
+.mode b{font-size:18px}
+.mode small{color:var(--mute);font-size:14px}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:999px;font-size:15px;cursor:pointer}
+.chips input{accent-color:var(--red);width:18px;height:18px;margin:0}
+.chips label:has(input:checked){border-color:var(--ink)}
+.note{font-size:14px;color:var(--mute)}
+h2.s{font-size:22px;margin-bottom:14px}
+.bars{display:grid;gap:12px;margin-bottom:22px}
+.bar .l{display:flex;justify-content:space-between;font-size:15px}
+.bar .t{height:12px;background:var(--soft);border-radius:2px;overflow:hidden}
+.bar .t span{display:block;height:100%;background:var(--ink)}
+.hist{display:flex;gap:6px;align-items:flex-end;height:70px;border-bottom:2px solid var(--ink)}
+.hist span{flex:1;max-width:32px;background:var(--red);min-height:3px;position:relative}
+.hist span em{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:12px;font-style:normal;color:var(--mute)}
+.link{background:none;border:0;padding:8px 0;text-decoration:underline;color:var(--mute);font-size:14px;min-height:44px}
+</style>
+<main id="home" class="band" style="padding-top:8px">
+ <div class="wrap">
+  <section>
+   <h2 class="s">Elige cómo practicar</h2>
+   <div class="modes">
+    <button class="mode" id="m-exam" type="button"><i>20</i><b>Examen simulado</b><small>Como el día 22: sin ver respuestas, cada error resta 1/3 y nota sobre 10 al final.</small></button>
+    <button class="mode" id="m-study" type="button"><i>?</i><b>Modo estudio</b><small>Respuesta y explicación al momento. Sin límite: preguntas en bucle.</small></button>
+    <button class="mode" id="m-fails" type="button"><i>×</i><b>Repasar fallos</b><small id="fails-sub">Solo las que has fallado. Salen de la lista al acertarlas.</small></button>
+    <button class="mode" id="m-bingo" type="button"><i>B</i><b>Bingo de definiciones</b><small>Las 45 definiciones de los cartones: elige el concepto.</small></button>
+   </div>
+   <form id="opts" style="margin-top:22px" onsubmit="return false">
+    <fieldset><legend>Bloques</legend><div class="chips">
+     <label><input type="checkbox" id="b-R" checked>Recursos Humanos</label>
+     <label><input type="checkbox" id="b-C" checked>Calidad</label>
+     <label><input type="checkbox" id="b-S" checked>Sostenibilidad</label>
+    </div></fieldset>
+    <fieldset><legend>Preguntas por examen</legend><div class="chips">
+     <label><input type="radio" name="n" id="n-20" value="20" checked>20</label>
+     <label><input type="radio" name="n" id="n-40" value="40">40</label>
+     <label><input type="radio" name="n" id="n-60" value="60">60</label>
+     <label><input type="radio" name="n" id="n-all" value="999">Todas</label>
+    </div></fieldset>
+    <fieldset><legend>Opciones</legend><div class="chips">
+     <label><input type="checkbox" id="o-time">Cronómetro (1 min por pregunta)</label>
+     <label><input type="checkbox" id="o-prio" checked>Priorizar las que menos aciertas</label>
+    </div></fieldset>
+   </form>
+  </section>
+  <aside>
+   <h2 class="s">Tu progreso</h2>
+   <div class="bars" id="bars"></div>
+   <div id="hist-box"><div class="note" style="margin-bottom:22px">Últimos exámenes (nota sobre 10)</div><div class="hist" id="hist"></div></div>
+   <p class="note">Las preguntas marcadas con <b style="color:var(--red)">!</b> tienen la respuesta menos segura: no aparece igual en el temario actual. Se han quitado 8 preguntas del EFQM antiguo (9 criterios) que ya no corresponden.</p>
+   <button class="link" type="button" id="reset">Borrar mi progreso</button>
+  </aside>
+ </div>
+</main>
+
+<style>
+#quiz .wrap{max-width:820px}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.top b{font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);margin-right:6px}
+.tag.R{background:#1d1d1d;color:#fff}.tag.C{background:var(--red);color:#fff}.tag.S{background:#7a7a7a;color:#fff}
+#timer{font-variant-numeric:tabular-nums;font-weight:700}
+#timer.low{color:var(--red)}
+.prog{height:6px;background:var(--soft);margin-bottom:22px}.prog span{display:block;height:100%;background:var(--red);transition:width .2s}
+#q-text{font-size:clamp(20px,3vw,26px);font-weight:700;line-height:1.3;margin:0 0 6px}
+#q-src{font-size:13px;color:var(--mute);margin:0 0 20px}
+#q-opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:12px 14px;border:2px solid var(--line);border-radius:6px;background:var(--bg);min-height:56px;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .k{width:40px;height:40px;display:grid;place-items:center;border-radius:4px;background:var(--soft);font-weight:800}
+.opt.sel{border-color:var(--ink);background:var(--soft)}.opt.sel .k{background:var(--ink);color:var(--bg)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.good .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--red);background:var(--kobg)}.opt.bad .k{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+#q-exp{margin-top:16px;padding:14px 16px;border-left:4px solid var(--ink);background:var(--soft)}
+#q-exp b{display:block}
+#q-exp .w{color:var(--red);font-size:14px;margin-top:6px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{min-height:48px;padding:0 22px;border-radius:6px;border:2px solid var(--ink);background:var(--bg);font-weight:700}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:24px}
+.grid button{height:40px;border:2px solid var(--line);border-radius:4px;background:var(--bg);font-size:14px;font-weight:700}
+.grid button.a{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid button.cur{border-color:var(--red)}
+.keys{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<main id="quiz" class="band" hidden>
+ <div class="wrap">
+  <div class="top"><b id="q-count"></b><span><span id="q-tags"></span><span id="timer"></span></span></div>
+  <div class="prog"><span id="q-bar"></span></div>
+  <p id="q-text"></p>
+  <p id="q-src"></p>
+  <div id="q-opts"></div>
+  <div id="q-exp" hidden></div>
+  <div class="nav">
+   <button class="btn" type="button" id="b-prev">Anterior</button>
+   <button class="btn" type="button" id="b-blank">Dejar en blanco</button>
+   <button class="btn p" type="button" id="b-next">Siguiente</button>
+   <button class="btn r" type="button" id="b-end">Corregir examen</button>
+   <button class="btn" type="button" id="b-quit">Salir</button>
+  </div>
+  <div class="grid" id="q-grid"></div>
+  <p class="keys">Teclado: 1–4 o A–D para responder, Enter para seguir, ← → para moverte.</p>
+ </div>
+</main>
+
+<style>
+#res .wrap{max-width:820px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:end;border-top:10px solid var(--ink);padding-top:18px}
+.score .n{font-size:clamp(72px,16vw,128px);font-weight:800;font-stretch:125%;line-height:.85}
+.score .n.fail{color:var(--red)}
+.figs{display:flex;flex-wrap:wrap;gap:18px}
+.figs div{border-left:3px solid var(--ink);padding-left:10px}
+.figs strong{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.figs span{font-size:13px;color:var(--mute)}
+.blocks{display:grid;gap:10px;margin:26px 0}
+.rev{margin-top:26px}
+.rev article{border-top:1px solid var(--line);padding:14px 0}
+.rev p{margin:0 0 4px}
+.rev .q{font-weight:700}
+.rev .y{color:var(--red)}.rev .c{color:var(--ok)}
+.rev .e{color:var(--mute);font-size:15px}
+</style>
+<main id="res" class="band" hidden>
+ <div class="wrap">
+  <div class="score"><div class="n" id="r-note"></div><div><h2 id="r-title" style="font-size:clamp(26px,4vw,38px)"></h2><p class="note" style="margin:6px 0 0">Nota = (aciertos − errores/3) ÷ preguntas × 10. En blanco cuenta 0.</p></div></div>
+  <div class="figs" style="margin-top:22px" id="r-figs"></div>
+  <div class="blocks" id="r-blocks"></div>
+  <div class="nav"><button class="btn p" type="button" id="r-again">Otro examen</button><button class="btn" type="button" id="r-fails">Repasar los fallos</button><button class="btn" type="button" id="r-home">Inicio</button></div>
+  <div class="rev" id="r-rev"></div>
+ </div>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BN = {R:'Recursos Humanos', C:'Calidad', S:'Sostenibilidad'};
+const KEY = 'osp-bloque2-test-v1';
+let QS = [], BINGO = [];
+let store = {st:{}, fails:[], hist:[]};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) store = Object.assign(store, s); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} };
+
+let S = null; // estado de la sesión
+let tick = null;
+
+const FIXED = /(\b[a-e]\)?\s*y\s*(la\s*)?[a-e]\b|anteriores|restantes|^La [a-e]\b|Ambas|^Todas|^Todos|^Ninguna|Las tres|las dos|son correctas|son ciertas|incorrectas)/i;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function blocks() { return ['R','C','S'].filter(b => $('b-' + b).checked); }
+function nPick() { return +document.querySelector('input[name=n]:checked').value; }
+
+function weight(id) { const s = store.st[id]; if (!s) return 3; return 1 + 3 * (s.ko + 1) / (s.ok + s.ko + 2); }
+function pick(pool, n) {
+  if (!$('o-prio').checked) return shuffle(pool).slice(0, n);
+  const out = [], p = pool.slice();
+  while (out.length < n && p.length) {
+    const tot = p.reduce((a, id) => a + weight(id), 0); let r = Math.random() * tot, i = 0;
+    for (; i < p.length - 1; i++) { r -= weight(p[i]); if (r <= 0) break; }
+    out.push(p.splice(i, 1)[0]);
+  }
+  return out;
+}
+function makeItem(id) {
+  const q = QS[id];
+  const idx = q.o.map((_, i) => i);
+  const order = q.o.some(o => FIXED.test(o)) ? idx : shuffle(idx);
+  return {id, order, ans: null};
+}
+function bingoItem(i) {
+  const b = BINGO[i];
+  const same = shuffle(BINGO.filter((x, j) => j !== i && x.b === b.b)).slice(0, 2);
+  const other = shuffle(BINGO.filter((x, j) => j !== i && x.b !== b.b && !same.includes(x))).slice(0, 1);
+  const opts = shuffle([b, ...same, ...other]);
+  return {bingo: i, opts: opts.map(x => x.c), a: opts.indexOf(b), ans: null};
+}
+function view(id) { for (const v of ['home','quiz','res']) $(v).hidden = v !== id; window.scrollTo(0, 0); }
+
+function start(mode) {
+  const bl = blocks();
+  if (!bl.length) { $('b-R').checked = $('b-C').checked = $('b-S').checked = true; return start(mode); }
+  let items;
+  if (mode === 'bingo') {
+    const pool = BINGO.map((b, i) => i).filter(i => bl.includes(BINGO[i].b));
+    items = shuffle(pool).map(bingoItem);
+  } else {
+    let pool = QS.filter(q => bl.includes(q.b)).map(q => q.id);
+    if (mode === 'fails') pool = pool.filter(id => store.fails.includes(id));
+    if (!pool.length) { alertBox('No tienes fallos pendientes en estos bloques. ¡Bien!'); return; }
+    const n = mode === 'exam' ? Math.min(nPick(), pool.length) : pool.length;
+    items = (mode === 'exam' ? pick(pool, n) : mode === 'study' ? pick(pool, pool.length) : shuffle(pool)).map(makeItem);
+  }
+  S = {mode, items, i: 0, done: false, t0: Date.now(), limit: mode === 'exam' && $('o-time').checked ? items.length * 60 : 0};
+  view('quiz'); render(); timer(); snap();
+}
+function alertBox(msg) { $('fails-sub').textContent = msg; }
+
+function cur() { return S.items[S.i]; }
+function render() {
+  const it = cur(), exam = S.mode === 'exam', isB = it.bingo !== undefined;
+  const q = isB ? null : QS[it.id];
+  const b = isB ? BINGO[it.bingo].b : q.b;
+  $('q-count').textContent = `Pregunta ${S.i + 1} de ${S.items.length}`;
+  $('q-tags').innerHTML = `<span class="tag ${b}">${BN[b]}</span>`;
+  $('q-bar').style.width = ((S.i + (it.ans !== null ? 1 : 0)) / S.items.length * 100) + '%';
+  $('q-text').textContent = isB ? `«${BINGO[it.bingo].d}»` : q.q;
+  $('q-src').textContent = isB ? '¿Qué concepto define esta pista del bingo?' : q.src;
+  const opts = isB ? it.opts : it.order.map(k => q.o[k]);
+  const correct = isB ? it.a : it.order.indexOf(q.a);
+  const reveal = !exam && it.ans !== null || (exam && S.done);
+  $('q-opts').innerHTML = opts.map((o, k) => {
+    let c = 'opt';
+    if (reveal) { if (k === correct) c += ' good'; else if (k === it.ans) c += ' bad'; }
+    else if (k === it.ans) c += ' sel';
+    return `<button type="button" class="${c}" data-k="${k}" ${reveal ? 'disabled' : ''}><span class="k">${'ABCDE'[k]}</span><span>${esc(o)}</span></button>`;
+  }).join('');
+  const ex = $('q-exp');
+  if (reveal) {
+    const ok = it.ans === correct;
+    const exp = isB ? `${BINGO[it.bingo].c} · ${BN[b]}` : q.e;
+    ex.innerHTML = `<b>${it.ans === -1 ? 'En blanco.' : ok ? 'Correcta.' : 'Incorrecta. Es la ' + 'ABCDE'[correct] + '.'}</b>${esc(exp)}${!isB && q.w ? '<div class="w">! Respuesta no confirmada al 100 % en el temario actual.</div>' : ''}`;
+    ex.hidden = false;
+  } else ex.hidden = true;
+  $('b-prev').hidden = !exam; $('b-prev').disabled = S.i === 0;
+  $('b-blank').hidden = !exam || S.done;
+  $('b-end').hidden = !exam || S.done;
+  $('b-next').textContent = S.i === S.items.length - 1 ? (exam ? 'Última' : 'Terminar') : 'Siguiente';
+  $('b-next').disabled = exam ? S.i === S.items.length - 1 : it.ans === null;
+  $('q-grid').hidden = !exam;
+  if (exam) $('q-grid').innerHTML = S.items.map((x, k) => `<button type="button" data-g="${k}" class="${x.ans !== null && x.ans !== -1 ? 'a' : ''} ${k === S.i ? 'cur' : ''}" aria-label="Ir a la pregunta ${k + 1}">${k + 1}</button>`).join('');
+}
+function answer(k) {
+  const it = cur(); if (S.done) return;
+  const exam = S.mode === 'exam';
+  if (!exam && it.ans !== null) return;
+  it.ans = k;
+  if (!exam) {
+    const isB = it.bingo !== undefined;
+    const correct = isB ? it.a : it.order.indexOf(QS[it.id].a);
+    if (!isB) record(it.id, k === correct);
+  }
+  render(); snap();
+  if (exam && S.i < S.items.length - 1) setTimeout(() => { S.i++; render(); snap(); }, 180);
+}
+function record(id, ok) {
+  const s = store.st[id] || (store.st[id] = {ok: 0, ko: 0});
+  ok ? s.ok++ : s.ko++;
+  const f = store.fails.indexOf(id);
+  if (ok && f > -1) store.fails.splice(f, 1);
+  if (!ok && f === -1) store.fails.push(id);
+  save();
+}
+function finish() {
+  clearInterval(tick); $('timer').textContent = '';
+  if (S.mode !== 'exam') { home(); return; }
+  S.done = true;
+  let ok = 0, ko = 0, bl = 0; const per = {};
+  for (const it of S.items) {
+    const q = QS[it.id], c = it.order.indexOf(q.a);
+    const p = per[q.b] || (per[q.b] = {ok: 0, n: 0}); p.n++;
+    if (it.ans === null || it.ans === -1) { bl++; continue; }
+    const good = it.ans === c; good ? (ok++, p.ok++) : ko++;
+    record(it.id, good);
+  }
+  const n = S.items.length, nota = Math.max(0, (ok - ko / 3) / n * 10);
+  store.hist.push(+nota.toFixed(2)); store.hist = store.hist.slice(-12); save();
+  $('r-note').textContent = nota.toFixed(1).replace('.', ',');
+  $('r-note').className = 'n' + (nota < 5 ? ' fail' : '');
+  $('r-title').textContent = nota >= 9 ? 'Sobresaliente' : nota >= 7 ? 'Notable' : nota >= 5 ? 'Aprobado' : nota >= 4 ? 'Llegas al mínimo de 4' : 'Por debajo del mínimo';
+  $('r-figs').innerHTML = [[ok, 'aciertos'], [ko, 'errores (−' + (ko / 3).toFixed(2).replace('.', ',') + ')'], [bl, 'en blanco'], [fmt(Date.now() - S.t0), 'tiempo']].map(([a, b]) => `<div><strong>${a}</strong><span>${b}</span></div>`).join('');
+  $('r-blocks').innerHTML = Object.entries(per).map(([b, p]) => bar(BN[b], p.ok, p.n)).join('');
+  $('r-rev').innerHTML = '<h2 class="s">Revisión</h2>' + S.items.map((it, k) => {
+    const q = QS[it.id], c = it.order.indexOf(q.a);
+    if (it.ans === c) return '';
+    const yours = it.ans === null || it.ans === -1 ? 'En blanco' : q.o[it.order[it.ans]];
+    return `<article><p class="q">${k + 1}. ${esc(q.q)}</p><p class="y">Tu respuesta: ${esc(yours)}</p><p class="c">Correcta: ${esc(q.o[q.a])}</p><p class="e">${esc(q.e)}</p></article>`;
+  }).join('') || '<p>Ningún fallo. Perfecto.</p>';
+  view('res'); snap();
+}
+const fmt = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function bar(label, ok, n) { const p = n ? Math.round(ok / n * 100) : 0; return `<div class="bar"><div class="l"><span>${esc(label)}</span><b>${n ? p + ' %' : '–'}</b></div><div class="t"><span style="width:${p}%"></span></div></div>`; }
+function timer() {
+  clearInterval(tick); $('timer').textContent = '';
+  if (!S.limit) return;
+  const upd = () => {
+    const left = S.limit - Math.floor((Date.now() - S.t0) / 1000);
+    $('timer').textContent = fmt(Math.max(0, left) * 1000); $('timer').className = left < 60 ? 'low' : '';
+    if (left <= 0) finish();
+  };
+  upd(); tick = setInterval(upd, 1000);
+}
+function home() {
+  clearInterval(tick); S = null; snap();
+  const ids = QS.map(q => q.id); let ok = 0, n = 0;
+  const per = {R: [0, 0], C: [0, 0], S: [0, 0]}, seen = {R: 0, C: 0, S: 0}, tot = {R: 0, C: 0, S: 0};
+  for (const q of QS) { tot[q.b]++; const s = store.st[q.id]; if (s) { seen[q.b]++; per[q.b][0] += s.ok; per[q.b][1] += s.ok + s.ko; ok += s.ok; n += s.ok + s.ko; } }
+  store.fails = store.fails.filter(id => ids.includes(id));
+  $('k-total').textContent = QS.length + BINGO.length;
+  $('k-pct').textContent = n ? Math.round(ok / n * 100) + ' %' : '–';
+  $('k-fail').textContent = store.fails.length;
+  $('fails-sub').textContent = store.fails.length ? `${store.fails.length} pendientes. Salen de la lista al acertarlas.` : 'Aún no tienes fallos guardados. Haz un examen o el modo estudio.';
+  $('bars').innerHTML = ['R', 'C', 'S'].map(b => bar(`${BN[b]} · ${seen[b]}/${tot[b]} vistas`, per[b][0], per[b][1])).join('');
+  $('hist-box').hidden = !store.hist.length;
+  $('hist').innerHTML = store.hist.map(h => `<span style="height:${Math.max(4, h * 10)}%"><em>${String(Math.round(h * 10) / 10).replace('.', ',')}</em></span>`).join('');
+  $('m-exam').querySelector('i').textContent = nPick() > 200 ? '∞' : nPick();
+  view('home');
+}
+
+function snap() { window.claude?.hot?.snapshot(() => ({S, ui: {b: blocks(), n: nPick(), t: $('o-time').checked, p: $('o-prio').checked}})); }
+
+$('q-opts').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) answer(+b.dataset.k); });
+$('q-grid').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { S.i = +b.dataset.g; render(); snap(); } });
+$('b-next').onclick = () => { if (S.i < S.items.length - 1) { S.i++; render(); snap(); } else finish(); };
+$('b-prev').onclick = () => { if (S.i > 0) { S.i--; render(); snap(); } };
+$('b-blank').onclick = () => { cur().ans = -1; if (S.i < S.items.length - 1) S.i++; render(); snap(); };
+$('b-end').onclick = () => { const left = S.items.filter(x => x.ans === null).length; if (left && !$('b-end').dataset.sure) { $('b-end').dataset.sure = 1; $('b-end').textContent = `Quedan ${left} sin contestar. Pulsa otra vez para corregir`; setTimeout(() => { delete $('b-end').dataset.sure; $('b-end').textContent = 'Corregir examen'; }, 4000); return; } delete $('b-end').dataset.sure; $('b-end').textContent = 'Corregir examen'; finish(); };
+$('b-quit').onclick = () => { if (S.mode === 'exam' && !S.done && S.items.some(x => x.ans !== null)) { if (!$('b-quit').dataset.sure) { $('b-quit').dataset.sure = 1; $('b-quit').textContent = 'Se perderá el examen. ¿Salir?'; setTimeout(() => { delete $('b-quit').dataset.sure; $('b-quit').textContent = 'Salir'; }, 4000); return; } } delete $('b-quit').dataset.sure; $('b-quit').textContent = 'Salir'; home(); };
+$('m-exam').onclick = () => start('exam');
+$('m-study').onclick = () => start('study');
+$('m-fails').onclick = () => start('fails');
+$('m-bingo').onclick = () => start('bingo');
+$('r-again').onclick = () => start('exam');
+$('r-fails').onclick = () => start('fails');
+$('r-home').onclick = home;
+document.querySelectorAll('input[name=n]').forEach(r => r.onchange = () => { $('m-exam').querySelector('i').textContent = nPick() > 200 ? '∞' : nPick(); snap(); });
+$('opts').addEventListener('change', snap);
+$('reset').onclick = () => { if (!$('reset').dataset.sure) { $('reset').dataset.sure = 1; $('reset').textContent = 'Pulsa otra vez para borrar todo tu progreso'; setTimeout(() => { delete $('reset').dataset.sure; $('reset').textContent = 'Borrar mi progreso'; }, 4000); return; } store = {st: {}, fails: [], hist: []}; save(); delete $('reset').dataset.sure; $('reset').textContent = 'Borrar mi progreso'; home(); };
+document.addEventListener('keydown', e => {
+  if ($('quiz').hidden || e.target.closest('input')) return;
+  const k = e.key.toLowerCase(), m = '1234abcd'.indexOf(k);
+  if (m > -1 && !e.metaKey && !e.ctrlKey) { const n = m % 4; if (n < $('q-opts').children.length) answer(n); }
+  else if (k === 'enter' && !$('b-next').disabled) { e.preventDefault(); $('b-next').click(); }
+  else if (k === 'arrowright' && S.mode === 'exam') $('b-next').click();
+  else if (k === 'arrowleft' && S.mode === 'exam') $('b-prev').click();
+});
+
+function boot(d) {
+  const u = d?.ui;
+  if (u) { for (const b of ['R','C','S']) $('b-' + b).checked = u.b.includes(b); const r = document.querySelector(`input[name=n][value="${u.n}"]`); if (r) r.checked = true; $('o-time').checked = u.t; $('o-prio').checked = u.p; }
+  if (d?.S && !d.S.done) { S = d.S; view('quiz'); render(); timer(); }
+  else home();
+}
+fetch('data.json').then(r => r.json()).then(d => {
+  QS = d.qs; BINGO = d.bingo;
+  const h = window.claude?.hot;
+  h?.ready ? h.ready(boot) : boot(h?.data ?? {});
+}).catch(() => { $('fails-sub').textContent = 'No se han podido cargar las preguntas. Recarga la página.'; });
+}
+</script>
+</body>
+</html>
